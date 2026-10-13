@@ -1,0 +1,110 @@
+{
+  "expo": {
+    "name": "Shortcut",
+    "slug": "shortcut-app",
+    "version": "1.4.2",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "shortcut",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.shortcut.app",
+      "buildNumber": "1",
+      "usesAppleSignIn": true,
+      "associatedDomains": [
+        "applinks:shortcutapp.co"
+      ],
+      "infoPlist": {
+        "NSUserNotificationsUsageDescription": "Shortcut sends reminders for your upcoming appointments.",
+        "NSPhotoLibraryUsageDescription": "Allow Shortcut to access your photo library to set a profile picture.",
+        "NSCameraUsageDescription": "Shortcut uses your camera to scan QR codes at shops.",
+        "NSLocationWhenInUseUsageDescription": "Allow Shortcut to use your location to find nearby barber shops.",
+        "NSCalendarsUsageDescription": "Allow Shortcut to add your appointment to your calendar.",
+        "NSCalendarsFullAccessUsageDescription": "Allow Shortcut to add your appointment to your calendar.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0C1A3E"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "shortcutapp.co",
+              "pathPrefix": "/queue"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "package": "com.shortcut.app",
+      "versionCode": 5
+    },
+    "extra": {
+      "eas": {
+        "projectId": "275ceecf-d574-4127-b760-266c91fab4c6"
+      }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
+          "backgroundColor": "#0C1A3E",
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Allow Shortcut to add your appointment to your calendar."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Shortcut to scan QR codes"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Shortcut to use your location to find nearby barber shops."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#0C1A3E",
+          "androidMode": "default",
+          "androidCollapsedTitle": "Shortcut"
+        }
+      ],
+      "expo-apple-authentication",
+      "expo-web-browser",
+      [
+        "@sentry/react-native/expo",
+        {
+          "options": {
+            "url": "https://sentry.io/"
+          },
+          "project": "react-native",
+          "organization": "shortcut-pf"
+        }
+      ]
+    ],
+    "owner": "belalbelal"
+  }
+}
